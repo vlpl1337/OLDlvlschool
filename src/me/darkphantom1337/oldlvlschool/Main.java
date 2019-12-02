@@ -24,27 +24,26 @@ import me.darkphantom1337.oldlvlschool.files.EducationFile;
 import net.milkbowl.vault.economy.Economy;
 
 public class Main extends JavaPlugin {
-	
+
 	/*
-	 * Author: DarkPhantom1337
-	 * Key: DARK-ZNIKS-P1000
+	 * Author: DarkPhantom1337 Key: DARK-ZNIKS-P1000
 	 */
 
 	public EducationFile cfg;
 	public DataFile data;
-	
+
 	private static Economy econ = null;
 
 //Образование
-	public static List<UUID> in_exam = new ArrayList<UUID>(); 			// Те кто проходит экзамен
+	public static List<UUID> in_exam = new ArrayList<UUID>(); // Те кто проходит экзамен
 	public static Map<UUID, Boolean> in_answer = new HashMap<UUID, Boolean>(); // Те кто сейчас отвечают на вопрос
-	public static Map<UUID, Boolean> ans_send = new HashMap<UUID, Boolean>();	//Отправлен ли вопрос ?
-	public static Map<UUID, Integer> act_ans = new HashMap<UUID, Integer>();	//Текущий вопрос
-	public static Map<UUID, Integer> ball = new HashMap<UUID, Integer>();	//Текущий балл за экзамен
-	public static Map<UUID, Integer> time = new HashMap<UUID, Integer>();	//Пройденое время экзамена
-	public static Map<UUID, Boolean> finaled = new HashMap<UUID, Boolean>();	//Завершен ли тест ?
-	public static Map<UUID, List<Integer>> ans_ques = new HashMap<UUID, List<Integer>>();	//Чтобы не абузили баллы
-	
+	public static Map<UUID, Boolean> ans_send = new HashMap<UUID, Boolean>(); // Отправлен ли вопрос ?
+	public static Map<UUID, Integer> act_ans = new HashMap<UUID, Integer>(); // Текущий вопрос
+	public static Map<UUID, Integer> ball = new HashMap<UUID, Integer>(); // Текущий балл за экзамен
+	public static Map<UUID, Integer> time = new HashMap<UUID, Integer>(); // Пройденое время экзамена
+	public static Map<UUID, Boolean> finaled = new HashMap<UUID, Boolean>(); // Завершен ли тест ?
+	public static Map<UUID, List<Integer>> ans_ques = new HashMap<UUID, List<Integer>>(); // Чтобы не абузили баллы
+
 	public void onEnable() {
 		send("\n\n\n&aПлагин &eOLDlvlschool  &aуспешно включён!&e(v.1.0.1)\n         --> &eby DarkPhantom1337\n\n");
 		loadFiles();
@@ -66,6 +65,7 @@ public class Main extends JavaPlugin {
 	public void onDisable() {
 		send("\n\n\n&cПлагин &eOLDlvlschool  &cуспешно включён!&e(v.1.0.1)\n         --> &eby DarkPhantom1337\n\n");
 	}
+
 	public static void send(String s) {
 		Bukkit.getServer().getConsoleSender().sendMessage(s.replace("&", "§"));
 	}
@@ -87,7 +87,7 @@ public class Main extends JavaPlugin {
 			data.firstFill();
 		}
 	}
-	
+
 	private boolean setupEconomy() {
 		if (getServer().getPluginManager().getPlugin("Vault") == null) {
 			return false;
