@@ -1,0 +1,9 @@
+name: OLDlvlschool
+version: 1.0.1
+author: DarkPhantom1337
+description: Education && Levels systems (API=true) Key = DARK-ZNIKS-P1000
+main: me.darkphantom1337.oldlvlschool.Main
+depend: [Vault]
+commands:
+  school:
+  lvl:
